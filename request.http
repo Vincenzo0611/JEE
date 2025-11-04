@@ -1,0 +1,39 @@
+
+#get all users
+GET http://localhost:9080/jee/user
+###
+#get user
+GET http://localhost:9080/jee/user?id=8c14bce5-fb8e-4c56-a877-93b5b9eb63fc
+
+###
+#get user with footballers
+GET http://localhost:9080/jee/user?id=3c6f1eb1-8069-44ab-988f-d7fed2b65d87
+
+###
+#get not existing user
+GET http://localhost:9080/jee/user?id=525d3e7b-bb1f-4c13-bf17-926d1a12e4c0
+
+###
+#get portrait
+GET http://localhost:9080/jee/portrait?id=8c14bce5-fb8e-4c56-a877-93b5b9eb63fc
+
+###
+#get not existing user's portrait
+GET http://localhost:9080/jee/portrait?id=525d3e7b-bb1f-4c13-bf17-926d1a12e4c0
+
+
+###
+# Create character portrait.
+PUT http://localhost:9080/jee/portrait?id=8c14bce5-fb8e-4c56-a877-93b5b9eb63fc
+Content-Type: multipart/form-data; boundary=boundary
+
+--boundary
+Content-Disposition: form-data; name="portrait"; filename="sigrid.png'
+
+< src/main/resources/avatar/sigrid.png
+--boundary--
+
+###
+
+DELETE http://localhost:9080/jee/portrait?id=8c14bce5-fb8e-4c56-a877-93b5b9eb63fc
+

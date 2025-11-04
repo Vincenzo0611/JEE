@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:f="jakarta.faces.core"
+                template="/WEB-INF/template/main.xhtml">
+
+    <ui:define name="content">
+        <article class="mt-4">
+            <header><h2>Add Club</h2></header>
+
+            <h:form styleClass="mt-3">
+                <div class="mb-3">
+                    <h:outputLabel for="name" value="Club name:" styleClass="form-label"/>
+                    <h:inputText id="name" value="#{clubCreate.club.name}" required="true"
+                                 styleClass="form-control"/>
+                </div>
+
+                <div class="mb-3">
+                    <h:outputLabel for="league" value="League:" styleClass="form-label"/>
+                    <h:selectOneMenu id="league" value="#{clubCreate.club.league}"
+                                     styleClass="form-select">
+                        <f:selectItems value="#{clubCreate.leagues}"/>
+                    </h:selectOneMenu>
+                </div>
+
+                <div class="mt-4">
+                    <h:commandButton value="Save" action="#{clubCreate.save}"
+                                     styleClass="btn btn-primary"/>
+                    <h:link outcome="/club/club_list.xhtml" value="Cancel"
+                            styleClass="btn btn-secondary ms-2"/>
+                </div>
+            </h:form>
+        </article>
+    </ui:define>
+
+</ui:composition>

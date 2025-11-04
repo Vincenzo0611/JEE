@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:f="jakarta.faces.core"
+                template="/WEB-INF/template/main.xhtml">
+
+    <f:metadata>
+        <f:viewParam name="id" value="#{footballerDetails.id}" required="true"/>
+    </f:metadata>
+
+
+    <ui:define name="content">
+        <article class="text--justified">
+            <header><h2> <h:outputText value="#{footballerDetails.footballer.name} #{footballerDetails.footballer.surname} Age: #{footballerDetails.footballer.age}"/></h2></header>
+            <f:facet name="header">Edit</f:facet>
+            <h:link outcome="/footballers/footballer_edit.xhtml" value="Edit">
+                <f:param name="id" value="#{footballerDetails.footballer.id}"/>
+                <f:param name="club" value="#{footballerDetails.footballer.club.id}"/>
+
+            </h:link>
+        </article>
+    </ui:define>
+
+</ui:composition>

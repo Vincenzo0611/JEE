@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:f="jakarta.faces.core"
+                template="/WEB-INF/template/main.xhtml">
+
+    <f:metadata>
+        <f:viewParam name="id" value="#{footballerList.id}" required="true"/>
+    </f:metadata>
+
+    <ui:define name="content">
+        <article class="text--justified">
+            <header><h2> <h:outputText value="#{footballerList.club.name}"/></h2></header>
+
+            <h:dataTable value="#{footballerList.footballers}" var="footballer"
+                         styleClass="table align-middle mb-0 bg-white" headerClass="bg-light">
+
+                <h:column>
+                    <f:facet name="header">Name</f:facet>
+                    <h:outputText value="#{footballer.name}"/>
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Surname</f:facet>
+                    <h:outputText value="#{footballer.surname}"/>
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Age</f:facet>
+                    <h:outputText value="#{footballer.age}"/>
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Details</f:facet>
+                    <h:form>
+                        <f:facet name="header">View</f:facet>
+                        <h:link outcome="/footballers/footballer_details.xhtml" value="View">
+                            <f:param name="id" value="#{footballer.id}"/>
+                        </h:link>
+                    </h:form>
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Delete</f:facet>
+                    <h:form>
+                        <h:commandButton styleClass="btn" value="Delete"
+                                         action="#{footballerList.deleteAction(footballer)}"/>
+                    </h:form>
+                </h:column>
+            </h:dataTable>
+        </article>
+    </ui:define>
+
+</ui:composition>

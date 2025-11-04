@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:f="jakarta.faces.core"
+                template="/WEB-INF/template/main.xhtml">
+
+
+    <ui:define name="content">
+      <article class="mt-4">
+         <header><h2>Add Footballer</h2></header>
+
+         <h:form styleClass="mt-3">
+            <div class="mb-3">
+               <h:outputLabel for="name" value="Name:" styleClass="form-label"/>
+               <h:inputText id="name" value="#{footballerCreate.footballer.name}" required="true"
+                            styleClass="form-control"/>
+            </div>
+
+            <div class="mb-3">
+               <h:outputLabel for="surname" value="Surname:" styleClass="form-label"/>
+               <h:inputText id="surname" value="#{footballerCreate.footballer.surname}" required="true"
+                            styleClass="form-control"/>
+            </div>
+
+            <div class="mb-3">
+               <h:outputLabel for="age" value="Age:" styleClass="form-label"/>
+               <h:inputText id="age" value="#{footballerCreate.footballer.age}" required="true"
+                            styleClass="form-control"/>
+            </div>
+
+            <div class="mb-3">
+               <h:outputLabel for="club" value="Club:" styleClass="form-label"/>
+               <h:selectOneMenu id="club"
+                                value="#{footballerCreate.selectedClub}"
+                                styleClass="form-select">
+                  <f:selectItem itemLabel="-- Select Club --" itemValue="#{null}" />
+                  <f:selectItems value="#{footballerCreate.clubs}" var="c"
+                                 itemValue="#{c.id}" itemLabel="#{c.name}" />
+               </h:selectOneMenu>
+            </div>
+
+            <div class="mt-4">
+               <h:commandButton value="Save" action="#{footballerCreate.save}"
+                                styleClass="btn btn-primary"/>
+               <h:link outcome="/club/club_list.xhtml" value="Cancel"
+                       styleClass="btn btn-secondary ms-2"/>
+            </div>
+         </h:form>
+      </article>
+   </ui:define>
+
+</ui:composition>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:f="jakarta.faces.core"
+                template="/WEB-INF/template/main.xhtml">
+
+    <f:metadata>
+        <f:viewParam name="id" value="#{footballerEdit.id}" required="true"/>
+        <f:viewParam name="club" value="#{footballerEdit.selectedClub}" required="true"/>
+        <f:viewAction action="#{footballerEdit.init()}"/>
+    </f:metadata>
+
+
+    <ui:define name="content">
+        <article class="mt-4">
+            <header><h2>Add Footballer</h2></header>
+
+            <h:form styleClass="mt-3">
+                <div class="mb-3">
+                    <h:outputLabel for="name" value="Name:" styleClass="form-label"/>
+                    <h:inputText id="name" value="#{footballerEdit.footballer.name}" required="true"
+                                 styleClass="form-control"/>
+                </div>
+
+                <div class="mb-3">
+                    <h:outputLabel for="surname" value="Surname:" styleClass="form-label"/>
+                    <h:inputText id="surname" value="#{footballerEdit.footballer.surname}" required="true"
+                                 styleClass="form-control"/>
+                </div>
+
+                <div class="mb-3">
+                    <h:outputLabel for="age" value="Age:" styleClass="form-label"/>
+                    <h:inputText id="age" value="#{footballerEdit.footballer.age}" required="true"
+                                 styleClass="form-control"/>
+                </div>
+
+                <div class="mb-3">
+                    <h:outputLabel for="club" value="Club:" styleClass="form-label"/>
+                    <h:selectOneMenu id="club"
+                                     value="#{footballerEdit.selectedClub}"
+                                     styleClass="form-select"
+                                     required="true">
+                        <f:selectItem itemLabel="-- Select Club --" itemValue="#{null}" />
+                        <f:selectItems value="#{footballerEdit.clubs}" var="c"
+                                       itemValue="#{c.id}" itemLabel="#{c.name}" />
+                    </h:selectOneMenu>
+                </div>
+
+                <div class="mt-4">
+                    <h:commandButton value="Save" action="#{footballerEdit.save}"
+                                     styleClass="btn btn-primary"/>
+                    <h:link outcome="/club/club_list.xhtml" value="Cancel"
+                            styleClass="btn btn-secondary ms-2"/>
+                </div>
+            </h:form>
+        </article>
+    </ui:define>
+
+</ui:composition>
