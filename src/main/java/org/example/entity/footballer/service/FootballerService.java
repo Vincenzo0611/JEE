@@ -1,5 +1,6 @@
 package org.example.entity.footballer.service;
 
+import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.enterprise.context.RequestScoped;
 import jakarta.inject.Inject;
 import lombok.NoArgsConstructor;
@@ -9,7 +10,7 @@ import org.example.entity.footballer.repository.FootballerRepository;
 import java.util.Set;
 import java.util.UUID;
 
-@RequestScoped
+@ApplicationScoped
 @NoArgsConstructor
 public class FootballerService {
     @Inject

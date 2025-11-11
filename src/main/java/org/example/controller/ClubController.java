@@ -1,0 +1,64 @@
+package org.example.controller;
+
+import jakarta.inject.Inject;
+import jakarta.ws.rs.*;
+import jakarta.ws.rs.core.Context;
+import jakarta.ws.rs.core.MediaType;
+import jakarta.ws.rs.core.Response;
+import jakarta.ws.rs.core.UriInfo;
+import org.example.entity.club.Club;
+import org.example.entity.club.ClubMapper;
+import org.example.entity.club.dto.ClubDto;
+import org.example.entity.club.service.ClubService;
+
+import java.util.Set;
+import java.util.UUID;
+
+@Path("/club")
+public class ClubController {
+
+    @Inject
+    private ClubService clubService;
+
+    @GET()
+    @Produces(MediaType.APPLICATION_JSON)
+    public Response getClubs()
+    {
+        var clubs = clubService.getClubs();
+        Set<ClubDto> dtoList = ClubMapper.toDtoList(clubs);
+        return Response.ok(dtoList).build();
+    }
+
+    @POST
+    @Produces(MediaType.APPLICATION_JSON)
+    public Response create(Club c, @Context UriInfo uriInfo) {
+        clubService.createClub(c);
+        return Response.ok().build(); // 201 + Location
+    }
+
+    @GET
+    @Path("{id}")
+    @Produces(MediaType.APPLICATION_JSON)
+    public Response getOne(@PathParam("id") UUID id) {
+        var club = clubService.getClubById(id);
+        ClubDto dto = ClubMapper.toDto(club);
+        return Response.ok(dto).build();
+    }
+
+    @PUT
+    @Path("{id}")
+    @Produces(MediaType.APPLICATION_JSON)
+    public Response update(@PathParam("id") UUID id, Club c) {
+        Club updated = clubService.updateClub(id, c);
+        if (updated == null) return Response.status(Response.Status.NOT_FOUND).build();
+        return Response.ok(updated).build();
+    }
+
+    @DELETE
+    @Path("{id}")
+    @Produces(MediaType.APPLICATION_JSON)
+    public Response delete(@PathParam("id") UUID id) {
+        clubService.deleteClub(clubService.getClubById(id));
+        return Response.noContent().build();
+    }
+}

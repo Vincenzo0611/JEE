@@ -38,4 +38,8 @@ public class ClubService {
         clubRepository.addClub(club);
     }
 
+    public Club updateClub(UUID id, Club club) {
+        return clubRepository.updateClub(id, club);
+    }
+
 }

@@ -1,0 +1,76 @@
+### 1. Pobierz wszystkie kluby
+GET http://localhost:9080/jee/api/club
+
+### 2. Utwórz nowy klub
+POST http://localhost:9080/jee/api/club
+Content-Type: application/json
+
+{
+  "id": "05cf7f44-3210-47e9-8e91-2f1016c05be1",
+  "name": "Juventus",
+  "league": "SerieA"
+}
+
+
+### 3. Pobierz konkretny klub
+GET http://localhost:9080/jee/api/club/05cf7f44-3210-47e9-8e91-2f1016c05be1
+Accept: application/json
+
+
+### 4. Zaktualizuj klub (PUT)
+PUT http://localhost:9080/jee/api/club/05cf7f44-3210-47e9-8e91-2f1016c05be1
+Content-Type: application/json
+Accept: application/json
+
+{
+  "name": "Juventus FC",
+  "league": "SerieA"
+}
+
+
+
+### 5. Usuń klub
+DELETE http://localhost:9080/jee/api/club/05cf7f44-3210-47e9-8e91-2f1016c05be1
+Accept: application/json
+
+
+### 1. Dodaj nowego piłkarza do klubu
+POST http://localhost:9080/jee/api/club/05cf7f44-3210-47e9-8e91-2f1016c05be1/footballer
+Content-Type: application/json
+Accept: application/json
+
+{
+  "id": "bc8639bf-7105-47c7-9c35-f06e26209ff7",
+  "name": "Arkadiusz",
+  "surname":" Milik",
+  "position": "Napastnik",
+  "age": 35
+}
+
+
+### 2. Pobierz wszystkich piłkarzy z danego klubu
+GET http://localhost:9080/jee/api/club/05cf7f44-3210-47e9-8e91-2f1016c05be1/footballer
+Accept: application/json
+
+
+### 3. Pobierz konkretnego piłkarza
+GET http://localhost:9080/jee/api/club/05cf7f44-3210-47e9-8e91-2f1016c05be1/footballer/bc8639bf-7105-47c7-9c35-f06e26209ff7
+Accept: application/json
+
+
+### 4. Zaktualizuj dane piłkarza
+PUT http://localhost:9080/jee/api/club/05cf7f44-3210-47e9-8e91-2f1016c05be1/footballer/bc8639bf-7105-47c7-9c35-f06e26209ff7
+Content-Type: application/json
+Accept: application/json
+
+{
+  "name": "Arek",
+  "surname": " Milik",
+  "position": "Środkowy napastnik",
+  "age": 36
+}
+
+
+### 5. Usuń piłkarza
+DELETE http://localhost:9080/jee/api/club/05cf7f44-3210-47e9-8e91-2f1016c05be1/footballer/bc8639bf-7105-47c7-9c35-f06e26209ff7
+Accept: application/json

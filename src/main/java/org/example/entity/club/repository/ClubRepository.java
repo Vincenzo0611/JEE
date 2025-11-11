@@ -65,4 +65,13 @@ public class ClubRepository {
         clubs.remove(club);
     }
 
+    public Club updateClub(UUID id, Club club) {
+        Club c = this.getClubById(id);
+        if(c != null) {
+            c.setName(club.getName());
+            c.setLeague(club.getLeague());
+        }
+        return c;
+    }
+
 }
