@@ -1,5 +1,6 @@
 package org.example.controller;
 
+import jakarta.ejb.EJB;
 import jakarta.inject.Inject;
 import jakarta.json.bind.Jsonb;
 import jakarta.json.bind.JsonbBuilder;
@@ -17,10 +18,14 @@ import java.util.UUID;
 
 @WebServlet(urlPatterns = "/user")
 public class UserServlet extends HttpServlet {
-    @Inject
+
     private UserService userService;
     private final Jsonb jsonb = JsonbBuilder.create();
 
+    @EJB
+    public void setUserService(UserService userService) {
+        this.userService = userService;
+    }
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {

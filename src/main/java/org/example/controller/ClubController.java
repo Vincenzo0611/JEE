@@ -1,5 +1,6 @@
 package org.example.controller;
 
+import jakarta.ejb.EJB;
 import jakarta.inject.Inject;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.Context;
@@ -11,29 +12,35 @@ import org.example.entity.club.ClubMapper;
 import org.example.entity.club.dto.ClubDto;
 import org.example.entity.club.service.ClubService;
 
+import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 
 @Path("/club")
 public class ClubController {
 
-    @Inject
     private ClubService clubService;
+
+    @EJB
+    void setClubService(ClubService clubService) {
+        this.clubService = clubService;
+    }
 
     @GET()
     @Produces(MediaType.APPLICATION_JSON)
     public Response getClubs()
     {
         var clubs = clubService.getClubs();
-        Set<ClubDto> dtoList = ClubMapper.toDtoList(clubs);
+        List<ClubDto> dtoList = ClubMapper.toDtoList(clubs);
         return Response.ok(dtoList).build();
     }
 
     @POST
     @Produces(MediaType.APPLICATION_JSON)
     public Response create(Club c, @Context UriInfo uriInfo) {
-        clubService.createClub(c);
-        return Response.ok().build(); // 201 + Location
+        Club club = Club.builder().id(c.getId()).name(c.getName()).league(c.getLeague()).build();
+        clubService.createClub(club);
+        return Response.ok().build();
     }
 
     @GET
@@ -58,7 +65,9 @@ public class ClubController {
     @Path("{id}")
     @Produces(MediaType.APPLICATION_JSON)
     public Response delete(@PathParam("id") UUID id) {
-        clubService.deleteClub(clubService.getClubById(id));
+        Club club = clubService.getClubById(id);
+        if(club == null) return Response.status(Response.Status.NOT_FOUND).build();
+        clubService.deleteClub(club);
         return Response.noContent().build();
     }
 }

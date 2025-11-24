@@ -1,5 +1,6 @@
 package org.example.controller;
 
+import jakarta.ejb.EJB;
 import jakarta.inject.Inject;
 import jakarta.json.bind.Jsonb;
 import jakarta.json.bind.JsonbBuilder;
@@ -21,12 +22,17 @@ import java.util.UUID;
 @WebServlet(urlPatterns = "/portrait")
 @MultipartConfig(maxFileSize = 200 * 1024)
 public class PortraitServlet extends HttpServlet{
-    @Inject
+
     private UserService userService;
     @Inject
     private FileManager fileManager;
     private final Jsonb jsonb = JsonbBuilder.create();
 
+
+    @EJB
+    void setUserService(UserService userService) {
+        this.userService = userService;
+    }
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {

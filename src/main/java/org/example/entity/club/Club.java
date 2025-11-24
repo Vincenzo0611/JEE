@@ -1,5 +1,6 @@
 package org.example.entity.club;
 
+import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.SuperBuilder;
 import org.example.entity.League;
@@ -14,10 +15,20 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 @SuperBuilder
+@Entity
+@Table(name ="clubs")
 public class Club {
+
+    @Id
     private UUID id;
+
+    @Column(name="name")
     private String name;
+
+    @Column(name="league")
+    @Enumerated(EnumType.STRING)
     private League league;
-    @Builder.Default
-    private List<Footballer> footballers = new ArrayList<>();
+
+    @OneToMany(mappedBy = "club", cascade = CascadeType.ALL)
+    List<Footballer> footballers;
 }

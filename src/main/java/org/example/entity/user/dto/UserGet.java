@@ -16,6 +16,5 @@ public class UserGet {
 
     private String email;
 
-    private String footballers;
 
 }

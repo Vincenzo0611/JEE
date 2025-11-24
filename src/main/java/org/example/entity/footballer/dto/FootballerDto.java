@@ -18,4 +18,5 @@ public class FootballerDto {
     private String name;
     private String surname;
     private Integer age;
+    private String username;
 }

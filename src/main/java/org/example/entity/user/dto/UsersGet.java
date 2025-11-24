@@ -2,6 +2,7 @@ package org.example.entity.user.dto;
 
 import lombok.*;
 
+import java.util.List;
 import java.util.Set;
 
 
@@ -12,5 +13,5 @@ import java.util.Set;
 @AllArgsConstructor
 @EqualsAndHashCode
 public class UsersGet {
-    private Set<UserGet> users;
+    private List<UserGet> users;
 }

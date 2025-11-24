@@ -1,5 +1,6 @@
 package org.example.entity.club.view;
 
+import jakarta.ejb.EJB;
 import jakarta.enterprise.context.RequestScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
@@ -16,8 +17,13 @@ import java.util.UUID;
 @Named
 @RequestScoped
 public class ClubCreate {
-    @Inject
     private ClubService clubService;
+
+
+    @EJB
+    void setClubService(ClubService clubService) {
+        this.clubService = clubService;
+    }
 
     @Getter
     @Setter

@@ -1,6 +1,8 @@
 package org.example.entity.user.repository;
 
 import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 import lombok.NoArgsConstructor;
 import org.example.FileManager;
 import org.example.entity.club.Club;
@@ -8,69 +10,63 @@ import org.example.entity.footballer.Footballer;
 import org.example.entity.user.User;
 
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Set;
-import java.util.UUID;
+import java.util.*;
 
 @ApplicationScoped
 @NoArgsConstructor
 public class UserRepository {
-    private final Set<User> users = new HashSet<>();
 
-    public Set<User> getAll() {
-        if(users.isEmpty())
-            return null;
-        return users;
+    private EntityManager em;
+
+    @PersistenceContext
+    public void setEm(EntityManager em) {
+        this.em = em;
     }
 
-    public User getById(UUID id) {
-        for(User user : users) {
-            if(user.getId().equals(id))
-            {
-                return user;
-            }
+
+    public List<User> getAll() {
+        return em.createQuery("SELECT u FROM User u", User.class).getResultList();
+    }
+
+    public Optional<User> getById(UUID id) {
+        return Optional.ofNullable(em.find(User.class, id));
+    }
+
+    public Optional<User> findByUsername(String username) {
+        try {
+            return Optional.ofNullable(em.createQuery("select u from User u where u.username = :username", User.class)
+                    .setParameter("username", username).getSingleResult());
         }
-        return null;
+        catch (Exception e) {
+            return Optional.empty();
+        }
     }
 
     public String getPortrait(UUID id)
     {
-        if(this.getById(id) == null)
+        User user = this.getById(id).orElse(null);
+        if(user == null)
             return null;
-        return this.getById(id).getPortrait();
+        return user.getPortrait();
     }
 
     public void putPortrait(UUID id, String portraitpath) throws IOException {
-        this.getById(id).setPortrait(portraitpath);
+        User user = this.getById(id).orElse(null);
+        if(user == null)
+            return;
+        user.setPortrait(portraitpath);
     }
 
     public void addUser(User user) {
-        users.add(user);
+        em.persist(user);
     }
 
     public void deletePortrait(UUID id) {
 
         FileManager.deleteFile(this.getPortrait(id));
-        this.getById(id).setPortrait(null);
-    }
-
-    public void addFootballer(Footballer footballer) {
-        User user = footballer.getUser();
-        if (user == null) return;
-
-        User existingUser = getById(user.getId());
-        if (existingUser != null) {
-            existingUser.getFootballers().add(footballer);
-        }
-    }
-
-    public void removeFootballer(Footballer footballer) {
-        User user = footballer.getUser();
-        if (user == null) return;
-        User existingUser = getById(user.getId());
-        if (existingUser != null) {
-            existingUser.getFootballers().remove(footballer);
-        }
+        User user = this.getById(id).orElse(null);
+        if(user == null)
+            return;
+        user.setPortrait(null);
     }
 }

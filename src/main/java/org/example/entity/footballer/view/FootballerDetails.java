@@ -1,5 +1,6 @@
 package org.example.entity.footballer.view;
 
+import jakarta.ejb.EJB;
 import jakarta.faces.view.ViewScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
@@ -18,8 +19,13 @@ public class FootballerDetails implements Serializable {
     @Getter
     private UUID id;
 
-    @Inject
     private FootballerService footballerService;
+
+    @EJB
+    void setFootballerService(FootballerService footballerService) {
+        this.footballerService = footballerService;
+    }
+
 
     public Footballer getFootballer() {
         return footballerService.getFootballerById(id);

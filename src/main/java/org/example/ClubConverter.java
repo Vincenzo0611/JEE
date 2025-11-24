@@ -1,22 +1,30 @@
 package org.example;
 
+import jakarta.ejb.EJB;
 import jakarta.faces.component.UIComponent;
 import jakarta.faces.context.FacesContext;
 import jakarta.faces.convert.Converter;
 import jakarta.faces.convert.FacesConverter;
 import jakarta.inject.Inject;
+import jakarta.mail.util.LineInputStream;
 import org.example.entity.club.Club;
 import org.example.entity.club.service.ClubService;
 
+import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 
 @FacesConverter(forClass = Club.class)
 public class ClubConverter implements Converter<Club> {
-    @Inject
+
     private ClubService clubService;
 
-    private Set<Club> clubs = clubService.getClubs();
+    private List<Club> clubs = clubService.getClubs();
+
+    @EJB
+    void setClubService(ClubService clubService) {
+        this.clubService = clubService;
+    }
 
 
     @Override

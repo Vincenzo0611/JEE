@@ -1,6 +1,7 @@
 package org.example.controller;
 
 
+import jakarta.ejb.EJB;
 import jakarta.inject.Inject;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.Context;
@@ -12,20 +13,32 @@ import org.example.entity.footballer.FootballerMapper;
 import org.example.entity.footballer.dto.FootballerDto;
 import org.example.entity.footballer.service.FootballerService;
 
+import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
 
 @Path("club/{clubId}/footballer")
 public class FootballerController {
-    @Inject
     FootballerService footballerService;
 
-    @Inject
+    @EJB
+    void setFootballerService(FootballerService footballerService) {
+        this.footballerService = footballerService;
+    }
+
     ClubService clubService;
+
+    @EJB
+    void setClubService(ClubService clubService) {
+        this.clubService = clubService;
+    }
 
     @POST
     public Response create(@PathParam("clubId") UUID clubId, Footballer footballer, @Context UriInfo uriInfo) {
+        if(clubService.getClubById(clubId) == null) {
+            return Response.status(Response.Status.NOT_FOUND).build();
+        }
         footballer.setClub(clubService.getClubById(clubId));
         footballerService.createFootballer(footballer);
         return Response.ok().build();
@@ -35,7 +48,7 @@ public class FootballerController {
     public Response getAll(@PathParam("clubId") UUID clubId) {
         if (clubService.getClubById(clubId) == null) return Response.status(Response.Status.NOT_FOUND).build();
         var footballer = footballerService.getFootballers(clubId);
-        Set<FootballerDto> dtoList = FootballerMapper.toDtoList(footballer);
+        List<FootballerDto> dtoList = FootballerMapper.toDtoList(footballer);
         return Response.ok(dtoList).build();
     }
 

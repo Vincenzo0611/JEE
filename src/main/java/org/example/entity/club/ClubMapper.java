@@ -2,6 +2,7 @@ package org.example.entity.club;
 
 import org.example.entity.club.dto.ClubDto;
 
+import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -15,9 +16,9 @@ public class ClubMapper {
                 .build();
     }
 
-    public static Set<ClubDto> toDtoList(Set<Club> clubs) {
+    public static List<ClubDto> toDtoList(List<Club> clubs) {
         return clubs.stream()
                 .map(ClubMapper::toDto)
-                .collect(Collectors.toSet());
+                .collect(Collectors.toList());
     }
 }

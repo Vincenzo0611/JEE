@@ -1,0 +1,144 @@
+
+
+###
+
+# Get all clubs.
+
+// @no-cookie-jar
+GET http://localhost:9080/jee/api/club
+#Authorization: Basic ZGFuaWVsOnVzZXJ1c2Vy #daniel:user
+Authorization: Basic YWRtaW46YWRtaW5hZG1pbg== #admin:admin
+
+###
+
+# Get single club.
+
+// @no-cookie-jar
+GET http://localhost:9080/jee/api/club/47fc4252-9c4e-4b61-8042-05648be14bc0
+Authorization: Basic ZGFuaWVsOnVzZXJ1c2Vy #daniel:user
+
+###
+
+# Create new club
+
+// @no-cookie-jar
+POST http://localhost:9080/jee/api/club
+Content-Type: application/json
+#Authorization: Basic ZGFuaWVsOnVzZXJ1c2Vy #daniel:user
+Authorization: Basic YWRtaW46YWRtaW5hZG1pbg== #admin:admin
+
+{
+  "id": "05cf7f44-3210-47e9-8e91-2f1016c05be1",
+  "name": "Juventus",
+  "league": "SerieA"
+}
+
+###
+
+# Update existing club
+
+// @no-cookie-jar
+PUT http://localhost:9080/jee/api/club/05cf7f44-3210-47e9-8e91-2f1016c05be1
+Content-Type: application/json
+Authorization: Basic ZGFuaWVsOnVzZXJ1c2Vy #daniel:user
+#Authorization: Basic YWRtaW46YWRtaW5hZG1pbg== #admin:admin
+Accept: application/json
+
+{
+  "name": "Juventus FC",
+  "league": "SerieA"
+}
+
+###
+
+# Delete existing club
+
+// @no-cookie-jar
+DELETE http://localhost:9080/jee/api/club/05cf7f44-3210-47e9-8e91-2f1016c05be1
+Accept: application/json
+#Authorization: Basic ZGFuaWVsOnVzZXJ1c2Vy #daniel:user
+Authorization: Basic YWRtaW46YWRtaW5hZG1pbg== #admin:admin
+
+###
+
+# Get all footballers from club
+
+// @no-cookie-jar
+GET http://localhost:9080/jee/api/club/05cf7f44-3210-47e9-8e91-2f1016c05be1/footballer
+Accept: application/json
+#Authorization: Basic ZGFuaWVsOnVzZXJ1c2Vy #daniel:user
+Authorization: Basic YWRtaW46YWRtaW5hZG1pbg== #admin:admin
+
+###
+
+# Create new footballer
+
+// @no-cookie-jar
+POST http://localhost:9080/jee/api/club/05cf7f44-3210-47e9-8e91-2f1016c05be1/footballer
+Content-Type: application/json
+Authorization: Basic ZGFuaWVsOnVzZXJ1c2Vy #daniel:user
+#Authorization: Basic YWRtaW46YWRtaW5hZG1pbg== #admin:admin
+Accept: application/json
+
+{
+  "id": "bc8639bf-7105-47c7-9c35-f06e26209ff7",
+  "name": "Arkadiusz",
+  "surname":" Milik",
+  "position": "Napastnik",
+  "age": 35
+}
+
+###
+
+# Get single footballer
+
+// @no-cookie-jar
+GET http://localhost:9080/jee/api/club/05cf7f44-3210-47e9-8e91-2f1016c05be1/footballer/bc8639bf-7105-47c7-9c35-f06e26209ff7
+Accept: application/
+#Authorization: Basic ZGFuaWVsOnVzZXJ1c2Vy #daniel:user
+Authorization: Basic YWRtaW46YWRtaW5hZG1pbg== #admin:admin
+
+###
+
+# Update existing footballer
+
+// @no-cookie-jar
+PUT http://localhost:9080/jee/api/club/05cf7f44-3210-47e9-8e91-2f1016c05be1/footballer/bc8639bf-7105-47c7-9c35-f06e26209ff7
+Content-Type: application/json
+#Authorization: Basic YWRtaW46YWRtaW5hZG1pbg== #admin:admin
+Authorization: Basic ZGFuaWVsOnVzZXJ1c2Vy #daniel:user
+Accept: application/json
+
+{
+  "name": "Arek",
+  "surname": " Milik",
+  "position": "Środkowy napastnik",
+  "age": 36
+}
+
+
+###
+
+# Delete existing footballer
+
+// @no-cookie-jar
+DELETE http://localhost:9080/jee/api/club/05cf7f44-3210-47e9-8e91-2f1016c05be1/footballer/bc8639bf-7105-47c7-9c35-f06e26209ff7
+Accept: application/json
+Authorization: Basic ZGFuaWVsOnVzZXJ1c2Vy #daniel:user
+#Authorization: Basic YWRtaW46YWRtaW5hZG1pbg== #admin:admin
+
+###
+
+# Register new user.
+
+// @no-cookie-jar
+PUT http://localhost:9080/jee/api/user
+Content-Type: application/json
+Authorization: Basic dXNlcjp1c2VydXNlcg== #francis:user
+
+{
+  "id": "81034458-f603-4f87-abd6-27b80ee52f1c",
+  "username": "user",
+  "email": "franci2s.copola@gmail.com",
+  "password": "useruser"
+}

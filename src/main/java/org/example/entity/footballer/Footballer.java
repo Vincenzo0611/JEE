@@ -1,9 +1,7 @@
 package org.example.entity.footballer;
 
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import jakarta.persistence.*;
+import lombok.*;
 import lombok.experimental.SuperBuilder;
 import org.example.entity.club.Club;
 import org.example.entity.League;
@@ -16,19 +14,31 @@ import java.util.UUID;
 @SuperBuilder
 @NoArgsConstructor
 @AllArgsConstructor
+@Entity
 public class Footballer {
+    @Id
     private UUID id;
-    private String name;
-    private String surname;
-    private Integer age;
-    private League league;
-    private Club club;
-    private User user;
 
+    private String name;
+
+    private String surname;
+
+    private Integer age;
+
+    @Enumerated(EnumType.STRING)
+    private League league;
+
+    @ManyToOne
+    @JoinColumn(name="club_id")
+    private Club club;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name="owner_id")
+    private User owner;
 
     @Override
     public String toString() {
-        return name + " " + surname +  " - Klub: " + club.getName();
+        return name + " " + surname;
     }
 
 }
